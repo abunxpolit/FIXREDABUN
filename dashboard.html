@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dashboard - WhatsApp Banding 4D</title>
+    <meta name="description" content="Dashboard Sistem Banding WhatsApp 4D Futuristik">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📨</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="src/css/style.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0a;
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* ===== 4D BACKGROUND ===== */
+        .bg-4d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 0;
+            overflow: hidden;
+            perspective: 1200px;
+        }
+
+        .bg-layer-space {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(255, 26, 26, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(100, 0, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(255, 26, 26, 0.05) 0%, transparent 40%);
+            animation: rotateSpace 60s linear infinite;
+            transform-style: preserve-3d;
+            transform: rotateX(5deg) rotateY(-5deg);
+        }
+
+        @keyframes rotateSpace {
+            0% { transform: rotateX(5deg) rotateY(-5deg) rotate(0deg); }
+            100% { transform: rotateX(5deg) rotateY(-5deg) rotate(360deg); }
+        }
+
+        .bg-layer-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(255, 26, 26, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 26, 26, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: rotateX(60deg) rotateZ(0deg) translateZ(-100px);
+            transform-origin: center center;
+            animation: gridMove 20s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes gridMove {
+            0% { transform: rotateX(60deg) rotateZ(0deg) translateZ(-100px); }
+            100% { transform: rotateX(60deg) rotateZ(360deg) translateZ(-100px); }
+        }
+
+        .orb-4d {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: orbFloat4D 25s ease-in-out infinite;
+            transform-style: preserve-3d;
+        }
+
+        .orb-4d-1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(255, 26, 26, 0.2), rgba(255, 26, 26, 0.05)); top: -100px; left: -100px; }
+        .orb-4d-2 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(150, 0, 255, 0.15), rgba(150, 0, 255, 0.05)); bottom: -200px; right: -200px; animation-delay: -8s; }
+        .orb-4d-3 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(0, 200, 255, 0.1), rgba(0, 200, 255, 0.03)); top: 50%; left: 50%; transform: translate(-50%, -50%); animation-delay: -16s; }
+
+        @keyframes orbFloat4D {
+            0%, 100% { transform: translate(0, 0) scale(1) rotateX(0deg) rotateY(0deg); opacity: 0.6; }
+            25% { transform: translate(50px, -80px) scale(1.1) rotateX(10deg) rotateY(20deg); opacity: 1; }
+            50% { transform: translate(-30px, 60px) scale(0.9) rotateX(-10deg) rotateY(-20deg); opacity: 0.8; }
+            75% { transform: translate(70px, 40px) scale(1.05) rotateX(15deg) rotateY(-15deg); opacity: 1; }
+        }
+
+        .particles { position: absolute; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; }
+        .particle { position: absolute; width: 3px; height: 3px; background: rgba(255, 255, 255, 0.3); border-radius: 50%; animation: particleFloat 20s linear infinite; }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px) scale(1); opacity: 0; }
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar-4d {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 280px;
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 4px 0 60px rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            transform: translateX(0);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            overflow-y: auto;
+            padding: 24px 16px;
+        }
+
+        .sidebar-4d.closed { transform: translateX(-100%) rotateY(20deg); }
+        .sidebar-4d.open { transform: translateX(0) rotateY(0deg); }
+
+        .sidebar-4d::-webkit-scrollbar { width: 4px; }
+        .sidebar-4d::-webkit-scrollbar-track { background: transparent; }
+        .sidebar-4d::-webkit-scrollbar-thumb { background: rgba(255, 26, 26, 0.3); border-radius: 2px; }
+
+        .sidebar-toggle-4d {
+            position: fixed;
+            left: 20px;
+            top: 20px;
+            z-index: 101;
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: white;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .sidebar-toggle-4d:hover {
+            background: rgba(255, 26, 26, 0.15);
+            border-color: rgba(255, 26, 26, 0.3);
+            transform: scale(1.05) rotate(90deg);
+        }
+
+        .sidebar-toggle-4d svg { width: 24px; height: 24px; transition: transform 0.4s; }
+        .sidebar-toggle-4d:hover svg { transform: rotate(90deg); }
+
+        /* ===== LOGO ===== */
+        .logo-4d {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            margin-bottom: 32px;
+            border-radius: 16px;
+            background: rgba(255, 26, 26, 0.05);
+            border: 1px solid rgba(255, 26, 26, 0.1);
+            box-shadow: 0 4px 20px rgba(255, 26, 26, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-4d::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 26, 26, 0.05), transparent);
+            transform: rotate(45deg);
+            animation: logoShine 4s ease-in-out infinite;
+        }
+
+        @keyframes logoShine {
+            0% { transform: rotate(45deg) translateX(-100%); }
+            100% { transform: rotate(45deg) translateX(100%); }
+        }
+
+        .logo-4d .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #ff1a1a, #cc0000, #ff1a1a);
+            background-size: 200% 200%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(255, 26, 26, 0.3);
+            flex-shrink: 0;
+            animation: gradientMove 3s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .logo-4d .icon svg { width: 26px; height: 26px; color: white; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3)); }
+        .logo-4d .text { flex: 1; min-width: 0; position: relative; z-index: 1; }
+        .logo-4d .text h1 {
+            color: white;
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 0%, #ff1a1a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .logo-4d .text span { color: rgba(255, 255, 255, 0.3); font-size: 10px; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* ===== NAV ===== */
+        .nav-4d-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: 14px;
+            color: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            margin-bottom: 4px;
+            position: relative;
+        }
+
+        .nav-4d-item:hover { color: white; background: rgba(255, 255, 255, 0.05); transform: translateX(5px); }
+        .nav-4d-item.active { color: #ff1a1a; background: rgba(255, 26, 26, 0.1); }
+        .nav-4d-item.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20%;
+            bottom: 20%;
+            width: 3px;
+            background: linear-gradient(180deg, #ff1a1a, #cc0000);
+            border-radius: 0 4px 4px 0;
+            box-shadow: 0 0 30px rgba(255, 26, 26, 0.3);
+        }
+
+        .nav-4d-item .icon { width: 20px; height: 20px; flex-shrink: 0; }
+        .nav-4d-item .label { font-size: 14px; font-weight: 500; }
+        .nav-4d-item .badge-4d {
+            margin-left: auto;
+            padding: 2px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+            background: rgba(255, 26, 26, 0.15);
+            color: #ff1a1a;
+            border: 1px solid rgba(255, 26, 26, 0.1);
+        }
+
+        .nav-4d-item.logout-item {
+            margin-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 16px;
+            color: #f87171;
+        }
+
+        .nav-4d-item.logout-item:hover { background: rgba(239, 68, 68, 0.1); color: #fca5a5; }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content-4d {
+            margin-left: 280px;
+            padding: 32px;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar-toggle-4d { display: flex !important; }
+            .main-content-4d { margin-left: 0; padding: 80px 16px 20px; }
+            .sidebar-4d.closed { transform: translateX(-100%); }
+            .sidebar-4d.open { transform: translateX(0); }
+        }
+
+        @media (max-width: 480px) {
+            .main-content-4d { padding: 70px 12px 12px; }
+        }
+
+        /* ===== PAGES ===== */
+        .page-4d { display: none; animation: fadeInPage4D 0.5s cubic-bezier(0.23, 1, 0.32, 1); }
+        .page-4d.active { display: block; }
+
+        @keyframes fadeInPage4D {
+            from { opacity: 0; transform: translateY(20px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .page-header-4d {
+            position: relative;
+            padding-bottom: 20px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .page-header-4d h2 {
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            background: linear-gradient(135deg, #ffffff 0%, #ff1a1a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header-4d p { color: rgba(255, 255, 255, 0.4); margin-top: 4px; }
+        .page-header-4d .glow-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, #ff1a1a, transparent);
+            box-shadow: 0 0 30px rgba(255, 26, 26, 0.2);
+        }
+
+        /* ===== STAT CARDS ===== */
+        .stat-card-4d {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 24px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-card-4d:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 26, 26, 0.1);
+        }
+
+        .stat-card-4d .stat-icon-4d {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .stat-icon-4d.red { background: rgba(255, 26, 26, 0.15); color: #ff1a1a; }
+        .stat-icon-4d.blue { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+        .stat-icon-4d.green { background: rgba(74, 222, 128, 0.15); color: #4ade80; }
+        .stat-icon-4d.orange { background: rgba(251, 146, 60, 0.15); color: #fb923c; }
+
+        .stat-card-4d .stat-value-4d { font-size: 32px; font-weight: 800; color: white; line-height: 1.2; }
+        .stat-card-4d .stat-label-4d { color: rgba(255, 255, 255, 0.4); font-size: 14px; font-weight: 500; margin-top: 4px; }
+
+        /* ===== GLASS CARD ===== */
+        .glass-card-4d {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== INPUT ===== */
+        .input-4d {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 14px 18px;
+            color: white;
+            width: 100%;
+            transition: all 0.3s;
+            font-size: 14px;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .input-4d:focus {
+            outline: none;
+            border-color: rgba(255, 26, 26, 0.3);
+            box-shadow: 0 0 0 4px rgba(255, 26, 26, 0.05);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .input-4d::placeholder { color: rgba(255, 255, 255, 0.2); }
+
+        select.input-4d {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='rgba(255,255,255,0.3)' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+            cursor: pointer;
+        }
+
+        select.input-4d option { background: #1a1a1a; color: white; }
+        textarea.input-4d { resize: vertical; min-height: 100px; font-family: inherit; }
+
+        /* ===== BUTTONS ===== */
+        .btn-4d {
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-4d:active { transform: scale(0.98); }
+        .btn-4d:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
+
+        .btn-4d-primary {
+            background: linear-gradient(135deg, #ff1a1a, #cc0000);
+            color: white;
+            box-shadow: 0 8px 32px rgba(255, 26, 26, 0.3);
+        }
+
+        .btn-4d-primary:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 48px rgba(255, 26, 26, 0.4);
+        }
+
+        .btn-4d-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-4d-secondary:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
+
+        .btn-4d-danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-4d-danger:hover { background: rgba(239, 68, 68, 0.25); transform: translateY(-2px); }
+
+        .btn-4d-success {
+            background: rgba(74, 222, 128, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(74, 222, 128, 0.2);
+        }
+
+        .btn-4d-success:hover { background: rgba(74, 222, 128, 0.25); transform: translateY(-2px); }
+
+        /* ===== TABLE ===== */
+        .table-4d {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        .table-4d thead th {
+            padding: 12px 16px;
+            text-align: left;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .table-4d tbody tr {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .table-4d tbody tr:hover { background: rgba(255, 255, 255, 0.05); }
+        .table-4d tbody td { padding: 14px 16px; color: rgba(255, 255, 255, 0.8); font-size: 14px; border-top: 1px solid rgba(255, 255, 255, 0.03); }
+        .table-4d tbody td:first-child { border-radius: 12px 0 0 12px; }
+        .table-4d tbody td:last-child { border-radius: 0 12px 12px 0; }
+
+        /* ===== BADGE ===== */
+        .badge-4d {
+            padding: 4px 16px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-4d.success { background: rgba(74, 222, 128, 0.15); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.2); }
+        .badge-4d.failed { background: rgba(248, 113, 113, 0.15); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.2); }
+        .badge-4d.pending { background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.2); }
+
+        /* ===== SENDER CARD ===== */
+        .sender-card-4d {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .sender-card-4d:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-4px);
+            border-color: rgba(255, 26, 26, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .sender-card-4d .sender-name { font-size: 16px; font-weight: 600; color: white; }
+        .sender-card-4d .sender-email { font-size: 14px; color: rgba(255, 255, 255, 0.4); }
+        .sender-card-4d .sender-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+        /* ===== TOAST ===== */
+        .toast-container-4d {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 400px;
+        }
+
+        .toast-4d {
+            padding: 16px 24px;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(40px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: white;
+            font-size: 14px;
+            animation: slideInToast4D 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toast-4d.success { border-left: 3px solid #4ade80; }
+        .toast-4d.error { border-left: 3px solid #f87171; }
+        .toast-4d.info { border-left: 3px solid #60a5fa; }
+        .toast-4d.warning { border-left: 3px solid #fbbf24; }
+
+        @keyframes slideInToast4D {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* ===== LOADING ===== */
+        .loading-overlay-4d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(40px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9998;
+        }
+
+        .loading-overlay-4d.show { display: flex; }
+
+        .loader-4d { text-align: center; perspective: 800px; }
+
+        .loader-4d .cube-4d {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 24px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: spinCube4D 2s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+        }
+
+        .loader-4d .cube-4d .face {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            border: 2px solid rgba(255, 26, 26, 0.3);
+            border-radius: 14px;
+            background: rgba(255, 26, 26, 0.05);
+        }
+
+        .loader-4d .cube-4d .face.front { transform: translateZ(35px); border-color: rgba(255, 26, 26, 0.6); }
+        .loader-4d .cube-4d .face.back { transform: rotateY(180deg) translateZ(35px); }
+        .loader-4d .cube-4d .face.right { transform: rotateY(90deg) translateZ(35px); }
+        .loader-4d .cube-4d .face.left { transform: rotateY(-90deg) translateZ(35px); }
+        .loader-4d .cube-4d .face.top { transform: rotateX(90deg) translateZ(35px); }
+        .loader-4d .cube-4d .face.bottom { transform: rotateX(-90deg) translateZ(35px); }
+
+        @keyframes spinCube4D {
+            0% { transform: rotateX(0) rotateY(0) rotateZ(0); }
+            25% { transform: rotateX(90deg) rotateY(45deg) rotateZ(30deg); }
+            50% { transform: rotateX(180deg) rotateY(90deg) rotateZ(60deg); }
+            75% { transform: rotateX(270deg) rotateY(135deg) rotateZ(90deg); }
+            100% { transform: rotateX(360deg) rotateY(180deg) rotateZ(120deg); }
+        }
+
+        .loader-4d p { color: rgba(255, 255, 255, 0.4); font-size: 14px; letter-spacing: 2px; text-transform: uppercase; }
+
+        /* ===== SEARCH ===== */
+        .search-wrapper-4d { position: relative; }
+        .search-wrapper-4d svg {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.2);
+            width: 18px;
+            height: 18px;
+        }
+        .search-wrapper-4d input { padding-left: 44px; }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state-4d {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .empty-state-4d svg { width: 80px; height: 80px; margin: 0 auto 16px; opacity: 0.2; }
+        .empty-state-4d h3 { font-size: 20px; font-weight: 600; color: rgba(255, 255, 255, 0.4); margin-bottom: 8px; }
+        .empty-state-4d p { font-size: 14px; }
+
+        /* ===== PROFILE ===== */
+        .avatar-4d {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff1a1a, #cc0000, #ff1a1a);
+            background-size: 200% 200%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 8px 32px rgba(255, 26, 26, 0.3);
+            animation: gradientMove 3s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        .profile-card-4d {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 16px 20px;
+            transition: all 0.3s;
+        }
+
+        .profile-card-4d:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.08); }
+        .profile-card-4d .label { color: rgba(255, 255, 255, 0.3); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+        .profile-card-4d .value { color: white; font-size: 18px; font-weight: 600; margin-top: 4px; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .stat-card-4d .stat-value-4d { font-size: 24px; }
+            .table-4d { font-size: 12px; }
+            .table-4d thead th, .table-4d tbody td { padding: 10px 12px; }
+            .glass-card-4d { padding: 16px; }
+            .toast-container-4d { top: 12px; right: 12px; left: 12px; max-width: none; }
+            .page-header-4d h2 { font-size: 22px; }
+        }
+
+        @media (max-width: 480px) {
+            .stat-card-4d { padding: 16px; }
+            .stat-card-4d .stat-value-4d { font-size: 20px; }
+            .btn-4d { padding: 10px 18px; font-size: 13px; }
+            .sender-card-4d { padding: 16px; }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 26, 26, 0.3); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255, 26, 26, 0.5); }
+    </style>
+</head>
+<body>
+    <!-- ===== 4D BACKGROUND ===== -->
+    <div class="bg-4d">
+        <div class="bg-layer-space"></div>
+        <div class="bg-layer-grid"></div>
+        <div class="orb-4d orb-4d-1"></div>
+        <div class="orb-4d orb-4d-2"></div>
+        <div class="orb-4d orb-4d-3"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- ===== LOADING ===== -->
+    <div id="loadingOverlay" class="loading-overlay-4d">
+        <div class="loader-4d">
+            <div class="cube-4d">
+                <div class="face front"></div>
+                <div class="face back"></div>
+                <div class="face right"></div>
+                <div class="face left"></div>
+                <div class="face top"></div>
+                <div class="face bottom"></div>
+            </div>
+            <p>Loading 4D System...</p>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div id="toastContainer" class="toast-container-4d"></div>
+
+    <!-- ===== SIDEBAR TOGGLE ===== -->
+    <button class="sidebar-toggle-4d" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+    </button>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar-4d" id="sidebar">
+        <div class="logo-4d">
+            <div class="icon">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                </svg>
+            </div>
+            <div class="text">
+                <h1>WhatsApp Banding</h1>
+                <span>4D Premium System</span>
+            </div>
+        </div>
+
+        <nav>
+            <div class="nav-4d-item active" onclick="showPage('home')" data-page="home">
+                <span class="icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg></span>
+                <span class="label">Home</span>
+            </div>
+
+            <div class="nav-4d-item" onclick="showPage('add-sender')" data-page="add-sender">
+                <span class="icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg></span>
+                <span class="label">Add Sender</span>
+            </div>
+
+            <div class="nav-4d-item" onclick="showPage('my-sender')" data-page="my-sender">
+                <span class="icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></span>
+                <span class="label">My Sender</span>
+                <span class="badge-4d" id="senderBadge">0</span>
+            </div>
+
+            <div class="nav-4d-item" onclick="showPage('submit-banding')" data-page="submit-banding">
+                <span class="icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg></span>
+                <span class="label">Submit Banding</span>
+            </div>
+
+            <div class="nav-4d-item" onclick="showPage('history')" data-page="history">
+                <span class="icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+                <span class="label">History</span>
+                <span class="badge-4d" id="historyBadge">0</span>
+            </div>
+
+            <div class="nav-4d-item" onclick="showPage('profile')" data-page="profile">
+                <span class="icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg></span>
+                <span class="label">Profile</span>
+            </div>
+
+            <div class="nav-4d-item logout-item" onclick="logout()">
+                <span class="icon"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg></span>
+                <span class="label">Logout</span>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content-4d">
+        <!-- HOME -->
+        <div id="page-home" class="page-4d active">
+            <div class="page-header-4d">
+                <div class="flex justify-between items-center flex-wrap gap-4">
+                    <div>
+                        <h2>Dashboard 4D</h2>
+                        <p>Selamat datang di dashboard WhatsApp Banding 4D</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm text-gray-400" id="welcomeUser">Welcome, User</p>
+                    </div>
+                </div>
+                <div class="glow-line"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8">
+                <div class="stat-card-4d">
+                    <div class="stat-icon-4d red"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+                    <div class="stat-value-4d" id="totalSender">0</div>
+                    <div class="stat-label-4d">Total Sender</div>
+                </div>
+
+                <div class="stat-card-4d">
+                    <div class="stat-icon-4d blue"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg></div>
+                    <div class="stat-value-4d" id="totalBanding">0</div>
+                    <div class="stat-label-4d">Total Banding</div>
+                </div>
+
+                <div class="stat-card-4d">
+                    <div class="stat-icon-4d green"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg></div>
+                    <div class="stat-value-4d text-green-400" id="totalSuccess">0</div>
+                    <div class="stat-label-4d">Success</div>
+                </div>
+
+                <div class="stat-card-4d">
+                    <div class="stat-icon-4d orange"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg></div>
+                    <div class="stat-value-4d text-orange-400" id="totalFailed">0</div>
+                    <div class="stat-label-4d">Failed</div>
+                </div>
+            </div>
+
+            <div class="glass-card-4d">
+                <h3 class="text-white font-semibold mb-4 text-lg flex items-center gap-2">🔄 Aktivitas Terbaru</h3>
+                <div id="recentActivity" class="space-y-3">
+                    <div class="empty-state-4d">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <h3>Belum Ada Aktivitas</h3>
+                        <p>Mulai kirim banding untuk melihat aktivitas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADD SENDER -->
+        <div id="page-add-sender" class="page-4d">
+            <div class="page-header-4d">
+                <h2>Tambah Sender</h2>
+                <p>Tambahkan email sender untuk mengirim banding</p>
+                <div class="glow-line"></div>
+            </div>
+
+            <div class="glass-card-4d max-w-2xl">
+                <form id="senderForm" onsubmit="saveSender(event)">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-gray-300 text-sm font-medium block mb-2">Nama Sender</label>
+                            <input type="text" id="senderName" placeholder="Contoh: Personal Gmail" class="input-4d" required>
+                        </div>
+                        <div>
+                            <label class="text-gray-300 text-sm font-medium block mb-2">Email Gmail</label>
+                            <input type="email" id="senderEmail" placeholder="example@gmail.com" class="input-4d" required>
+                        </div>
+                        <div>
+                            <label class="text-gray-300 text-sm font-medium block mb-2">App Password</label>
+                            <input type="password" id="senderAppPassword" placeholder="xxxx xxxx xxxx xxxx" class="input-4d" required>
+                            <p class="text-gray-500 text-xs mt-1">App Password dari Google Account Anda</p>
+                        </div>
+                        <input type="hidden" id="senderEditId">
+                        <button type="submit" class="btn-4d btn-4d-primary w-full" id="senderSubmitBtn">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            <span id="senderBtnText">Simpan Sender</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- MY SENDER -->
+        <div id="page-my-sender" class="page-4d">
+            <div class="page-header-4d">
+                <h2>My Sender</h2>
+                <p>Daftar email sender Anda</p>
+                <div class="glow-line"></div>
+            </div>
+
+            <div id="senderList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="empty-state-4d col-span-full">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <h3>Belum Ada Sender</h3>
+                    <p>Tambahkan sender pertama Anda</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUBMIT BANDING -->
+        <div id="page-submit-banding" class="page-4d">
+            <div class="page-header-4d">
+                <h2>Submit Banding</h2>
+                <p>Kirim banding WhatsApp ke support@support.whatsapp.com</p>
+                <div class="glow-line"></div>
+            </div>
+
+            <div class="glass-card-4d max-w-2xl">
+                <form id="bandingForm" onsubmit="submitBanding(event)">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-gray-300 text-sm font-medium block mb-2">Pilih Sender</label>
+                            <select id="bandingSender" class="input-4d" required>
+                                <option value="">Pilih sender...</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-gray-300 text-sm font-medium block mb-2">Nomor WhatsApp</label>
+                            <input type="text" id="bandingPhone" placeholder="6281234567890" class="input-4d" required>
+                            <p class="text-gray-500 text-xs mt-1">Format: 62xxxxxxxxxx (tanpa +)</p>
+                        </div>
+                        <div>
+                            <label class="text-gray-300 text-sm font-medium block mb-2">Pesan Banding</label>
+                            <textarea id="bandingMessage" rows="4" placeholder="Tulis pesan banding Anda..." class="input-4d" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-4d btn-4d-primary w-full" id="bandingSubmitBtn">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                            <span id="bandingBtnText">Kirim Banding</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- HISTORY -->
+        <div id="page-history" class="page-4d">
+            <div class="page-header-4d">
+                <h2>History</h2>
+                <p>Riwayat pengiriman banding</p>
+                <div class="glow-line"></div>
+            </div>
+
+            <div class="mb-4 search-wrapper-4d">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input type="text" id="historySearch" placeholder="Cari nomor atau sender..." oninput="loadHistory()" class="input-4d">
+            </div>
+
+            <div class="glass-card-4d overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="table-4d">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Nomor</th>
+                                <th>Sender</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTable">
+                            <tr>
+                                <td colspan="4" class="text-center text-gray-400 py-8">Belum ada history</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div id="page-profile" class="page-4d">
+            <div class="page-header-4d">
+                <h2>Profile</h2>
+                <p>Informasi akun Anda</p>
+                <div class="glow-line"></div>
+            </div>
+
+            <div class="glass-card-4d max-w-2xl">
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-4 p-4 rounded-xl bg-white/5">
+                        <div class="avatar-4d" id="profileAvatar">U</div>
+                        <div>
+                            <p class="text-white font-semibold text-lg" id="profileName">-</p>
+                            <p class="text-gray-400 text-sm" id="profileUsername">@username</p>
+                            <p class="text-gray-500 text-sm" id="profileEmail">-</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="profile-card-4d">
+                            <div class="label">Tanggal Daftar</div>
+                            <div class="value" id="profileDate">-</div>
+                        </div>
+                        <div class="profile-card-4d">
+                            <div class="label">Total Sender</div>
+                            <div class="value" id="profileTotalSender">0</div>
+                        </div>
+                        <div class="profile-card-4d">
+                            <div class="label">Total Banding</div>
+                            <div class="value" id="profileTotalBanding">0</div>
+                        </div>
+                        <div class="profile-card-4d">
+                            <div class="label">Status</div>
+                            <div class="value text-green-400">Active</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ===== PARTICLE SYSTEM =====
+        function createParticles() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = (Math.random() * 3 + 1) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                particle.style.animationDelay = (Math.random() * 10) + 's';
+                particle.style.opacity = Math.random() * 0.5 + 0.1;
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // ===== SIDEBAR TOGGLE =====
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            if (window.innerWidth <= 1024) {
+                sidebar.classList.toggle('open');
+                sidebar.classList.toggle('closed');
+            }
+        }
+
+        function closeSidebarMobile() {
+            if (window.innerWidth <= 1024) {
+                const sidebar = document.getElementById('sidebar');
+                sidebar.classList.add('closed');
+                sidebar.classList.remove('open');
+            }
+        }
+
+        // ===== SHOW PAGE =====
+        function showPage(page) {
+            document.querySelectorAll('.page-4d').forEach(p => p.classList.remove('active'));
+            const targetPage = document.getElementById(`page-${page}`);
+            if (targetPage) targetPage.classList.add('active');
+
+            document.querySelectorAll('.nav-4d-item').forEach(item => item.classList.remove('active'));
+            const navItems = document.querySelectorAll('.nav-4d-item');
+            const pageMap = { 'home': 0, 'add-sender': 1, 'my-sender': 2, 'submit-banding': 3, 'history': 4, 'profile': 5 };
+            if (pageMap[page] !== undefined && navItems[pageMap[page]]) {
+                navItems[pageMap[page]].classList.add('active');
+            }
+
+            // Load data
+            if (page === 'home') loadDashboardStats();
+            if (page === 'my-sender') loadSenders();
+            if (page === 'submit-banding') loadSenderDropdown();
+            if (page === 'history') loadHistory();
+            if (page === 'profile') loadProfile();
+
+            closeSidebarMobile();
+        }
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 1024) {
+                const sidebar = document.getElementById('sidebar');
+                sidebar.classList.remove('closed');
+                sidebar.classList.remove('open');
+            }
+        });
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = checkAuth();
+            if (user) {
+                document.getElementById('welcomeUser').textContent = `Welcome, ${user.name || user.username}`;
+                showPage('home');
+            }
+        });
+    </script>
+
+    <script src="src/js/utils.js"></script>
+    <script src="src/js/auth.js"></script>
+    <script src="src/js/sender.js"></script>
+    <script src="src/js/banding.js"></script>
+    <script src="src/js/history.js"></script>
+    <script src="src/js/profile.js"></script>
+    <script src="src/js/dashboard.js"></script>
+</body>
+</html>
